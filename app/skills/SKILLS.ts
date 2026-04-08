@@ -1,4 +1,4 @@
-type Skill = {
+export type Skill = {
   id: string;
   name: string;
   description: string;
@@ -7,7 +7,7 @@ type Skill = {
   updatedAt: string;
 };
 
-export const SKILLS: Skill[] = [
+export let SKILLS: Skill[] = [
   {
     id: "1",
     name: "Skill 1",
@@ -25,3 +25,14 @@ export const SKILLS: Skill[] = [
     updatedAt: "2022-01-02",
   },
 ];
+
+export async function getSkills() {
+  return [...SKILLS]
+}
+
+export async function addSkill(skill: Skill) {
+  await new Promise((resolve) => setTimeout(resolve, 3000))
+  SKILLS = [ ...SKILLS, skill ]
+  console.log("Skills updated", SKILLS)
+  return getSkills()
+}

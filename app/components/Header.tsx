@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Header() {
   return (
     <div className="navbar bg-base-100 shadow-sm">
-      <a className="btn btn-ghost text-xl">daisyUI</a>
+      <a className="btn btn-ghost text-xl">Agent Skill Manager</a>
       <div className="flex-1"></div>
       <ul className="menu menu-horizontal p-0">
         <li>

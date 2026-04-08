@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { SKILLS } from "./SKILLS";
 
-export default function SkillsPage() {
-  const skills = SKILLS;
+export default async function SkillsPage() {
+  const skills = await SKILLS;
   return (
-    <section>
+    <section className="p-4 flex flex-col gap-4 max-w-d mx-auto">
       <h1>Skills</h1>
-      <ul>
+      <Link className="btn btn-primary self-end" href="/skills/create">Create Skill</Link>
+      <ul className="menu">
         {skills.map((skill) => (
           <li key={skill.id}>
             <Link href={`/skills/${skill.id}`}>{skill.name}</Link>
           </li>
-        )) }
+        ))}
       </ul>
     </section>
   );
